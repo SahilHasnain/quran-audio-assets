@@ -50,11 +50,11 @@ while ((Get-Date) -lt $taskDeadline) {
   $manifest = Get-Item (Join-Path $repo "manifest.json") -ErrorAction SilentlyContinue
   $pending = @($files | Where-Object {
     $relative = $_.FullName.Substring($repo.Length + 1).Replace("\", "/")
-    -not (& git ls-files --error-unmatch -- $relative 2>$null)
+    [string]::IsNullOrWhiteSpace((& git ls-files -- $relative | Out-String))
   })
 
   $manifestPending = $null -ne $manifest -and
-    -not (& git ls-files --error-unmatch -- manifest.json 2>$null)
+    [string]::IsNullOrWhiteSpace((& git ls-files -- manifest.json | Out-String))
 
   if ($pending.Count -eq 0 -and -not $manifestPending) {
     Write-Log "All assets are tracked and pushed."
