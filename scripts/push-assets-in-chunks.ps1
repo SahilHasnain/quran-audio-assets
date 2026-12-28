@@ -26,7 +26,8 @@ if (Test-Path $deadlineFile) {
 function Push-CurrentCommit {
   for ($attempt = 1; $attempt -le 5; $attempt++) {
     try {
-      & git push --force origin main 2>&1 | Tee-Object -FilePath $logFile -Append
+      # Chunk commits are linear, so a normal push works with protected main.
+      & git push origin main 2>&1 | Tee-Object -FilePath $logFile -Append
       if ($LASTEXITCODE -eq 0) {
         return $true
       }
