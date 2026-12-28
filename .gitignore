@@ -1,3 +1,5 @@
 build.log
+chunk-push.log
+.asset-push-deadline
 *.tmp.m4a
 *.part
